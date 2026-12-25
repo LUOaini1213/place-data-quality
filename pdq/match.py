@@ -207,6 +207,10 @@ def run():
         out["floors"][name] = fl
         out["dev"][name] = by_kind(s_dev, dev, right, usable, fl)
         out["exam"][name] = by_kind(s_exam, exam, right, usable, fl)
+    # 出口号本身是标准答案的一部分，规则又看得见它。所以另外报一遍：把出口号也藏起来，还剩多准。
+    blind = lambda f: rule_score([*f[:6], 0.0, 0.0, *f[8:]])
+    fl = tune(scored(True, blind), dev, right, usable, [i / 40 for i in range(0, 48)])
+    out["exit_letter_hidden"] = dict(floor=fl["exit"], exam=by_kind(scored(False, blind), exam, right, usable, fl)["exit"])
     out["answer_quality"] = dict(
         osm_exits=sum(o["kind"] == "exit" for o in osm),
         osm_exits_judgeable=sum(usable[o["id"]] for o in osm if o["kind"] == "exit"))

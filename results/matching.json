@@ -292,6 +292,19 @@
    }
   }
  },
+ "exit_letter_hidden": {
+  "floor": 0.0,
+  "exam": {
+   "precision": 0.9329,
+   "recall": 0.9273,
+   "f1": 0.9301,
+   "right": 153,
+   "wrong": 11,
+   "should_match": 165,
+   "cannot_judge": 64,
+   "places": 297
+  }
+ },
  "answer_quality": {
   "osm_exits": 528,
   "osm_exits_judgeable": 384

@@ -121,6 +121,7 @@ function show(){
  d.append(el("p","为什么列出来："+r.why));
  d.append(el("p","把握程度："+r.level+"。400 米内组屋 "+r.homes.toLocaleString()+" 户"+(r.services!==""?"，停靠 "+r.services+" 条公交线":"")+"。"));
  if(r.type==="position")d.append(el("p","不要直接拿官方位置覆盖。能用站名里的地标核对的 "+D.marks.total+" 条里，"+D.marks.osm+" 条是开放地图离地标更近，"+D.marks.gov+" 条是官方更近。","warn"));
+ if(r.type==="closed")d.append(el("p","只知道官方两张表里没有这个站号，也可能只是临时封站。确认之前不要从地图上删掉。","warn"));
  if(r.type==="official")d.append(el("p","这类更像官方图层没更新，不用改开放地图。","warn"));
  if(r.osm_id){const p=el("p"),a=el("a","在 OpenStreetMap 网站上看这一条（要联网）");a.href="https://www.openstreetmap.org/"+r.osm_id;a.target="_blank";a.rel="noopener";p.append(a);d.append(p)}
  paint();

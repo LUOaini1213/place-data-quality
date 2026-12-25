@@ -1,7 +1,7 @@
 # 地点数据质量检查台
 
 这个项目把新加坡的开放地图（OpenStreetMap）和政府公开数据逐条对照，查公交站、地铁出口、小贩中心三类地点，找出对不上的地方，排好先修哪个，再放进一个能逐条审核的离线网页。
-结果列出 809 条，其中 27 条更像是官方数据没更新；其余 782 条先修前 100 条，能覆盖 54.3% 的影响，随机修只有 12.7%。
+结果列出 806 条，其中 27 条更像是官方数据没更新；其余 779 条按「附近组屋户数和假设的轻重」排先后，先修前 100 条能覆盖 53.7% 的估算影响，随机修平均是 12.8%。
 最大的局限：标准答案和抽样复核都由 AI 助手对照资料完成，没有人去过现场，所以这些是「值得查」的线索，不是已经确认的错误。
 
 数据都是真实公开数据，2026-12-25 下载后固定成快照。
@@ -14,7 +14,7 @@
 
 **1. 官方坐标不能直接拿来覆盖。** 有 261 条是两边都有、位置却差 50 米以上。站名里带楼号或出口号的 55 条可以找第三个证据：看那栋楼、那个出口离哪边更近。28 条是开放地图更近，17 条是官方更近，10 条分不出。
 
-**2. 缺的主要是地铁出口，而且成片。** 公交站的站号 99.7% 两边都有。可是 190 个官方站名里，有 51 个在开放地图里一个对得上的出口都没有，多数是高架站和轻轨站。这更像登记习惯不同，适合按站成批补，不用一条条查。
+**2. 缺的主要是地铁出口，而且成片。** 公交站的站号 99.7% 两边都有。可是 190 个官方站名里，有 51 个在开放地图里一个对得上的出口都没有，多数是高架站和轻轨站；其中 15 个站旁边画了普通入口，只是没标明是地铁出口。这更像登记习惯不同，适合按站成批补，不用一条条查。
 
 **3. 站名对不上的多。** 列出 270 条，其中 178 条规则认为不同，92 条拿不准；抽查 20 条，15 条确实该改。比如官方已经叫 Seatrium，开放地图还写 Keppel Shipyard。另有 29 条是拼写问题，比如 Crescent 写成 Cresent。
 
@@ -24,17 +24,17 @@
 
 | 问题 | 清单里 | 抽了 | 站得住 | 站不住 | 判不了 |
 | --- | --- | --- | --- | --- | --- |
-| 开放地图里没有 | 109 | 20 | 11 | 1 | 8 |
+| 开放地图里没有 | 107 | 20 | 11 | 1 | 8 |
 | 有入口但没标明是地铁出口 | 32 | 20 | 5 | 1 | 14 |
 | 站号过期或没填 | 11 | 11 | 7 | 2 | 2 |
-| 可能已停用 | 51 | 20 | 18 | 0 | 2 |
+| 可能已停用 | 50 | 20 | 15 | 0 | 5 |
 | 重复登记 | 13 | 13 | 7 | 1 | 5 |
 | 位置对不上 | 261 | 用地标核对，见上文 |  |  |  |
 | 名字对不上现名 | 270 | 20 | 15 | 5 | 0 |
 | 名字拼写 | 29 | 20 | 19 | 1 | 0 |
 | 邮编不同 | 6 | 6 | 4 | 2 | 0 |
 
-「站得住」指手上的证据只支持这一种解释；「可能已停用」站得住，只说明两张官方表都没有这个站号，而且开放地图那条更旧。抽到的 130 条里（不含官方数据的问题），86 条站得住，13 条站不住，31 条判不了。抽样少，比例会有不小的出入，范围见 `results/summary.json`。事先定的线是八成：只有「可能已停用」和「名字拼写」过线，其他类别都得逐条看过再改。
+「站得住」指手上的证据只支持这一种解释；「可能已停用」这一类要特别小心：它站得住，只说明两张官方表都没有这个站号，而且开放地图那条更旧，这和程序挑它出来的理由几乎一样，不算独立证据。抽到的 130 条里（不含官方数据的问题），83 条站得住，13 条站不住，34 条判不了。抽样少，比例会有不小的出入，范围见 `results/summary.json`。事先定的线是八成：只有「名字拼写」过线，其他类别都得逐条看过再改。
 
 ## 怎么判断是不是同一个地方
 
@@ -47,7 +47,8 @@
 | 规则打分 | 99.3%，99.2% | 99.4%，97.0% | 95.7%，100.0% |
 | 训练的小模型 | 99.6%，99.1% | 98.8%，97.0% | 94.3%，98.5% |
 
-- 公交站用两边的五位站号当标准答案，考试时藏起来。地铁出口用开放地图里的车站分组当标准答案，也藏起来。小贩中心由 AI 助手逐个看过后写答案。
+- 公交站用两边的五位站号当标准答案，考试时藏起来。地铁出口用开放地图里的「车站分组加出口号」当标准答案，只藏了车站分组，出口号没有藏。小贩中心由 AI 助手逐个看过后写答案。
+- 出口号既是线索又是答案的一部分，所以地铁出口那一列对规则和小模型有利。把出口号也藏起来，规则打分只有 93.3%，92.7%，和只看距离差不多：好处主要来自出口号，不是来自打分方法。
 - 小贩中心考试组只有 73 个，差一两个就会变好几个百分点。
 - 地铁出口有 62 对没有标准答案，没算进准确率。
 - 规则打分和小模型几乎一样好，所以用规则：每一分怎么来的都说得清。
@@ -66,15 +67,15 @@
 
 ## 先修哪个
 
-影响 = 400 米内的组屋户数 × 这类问题耽误事的程度 × 复核时站得住的比例。
+影响 = 400 米内的组屋户数 × 这类问题耽误事的程度 × 复核时站得住的比例。随机修是平均数；「最久没改的先修」把开放地图里没有的地点排在最前。
 
 | 修多少条 | 按影响排 | 随机修 | 最久没改的先修 | 按问题类别挨个修 |
 | --- | --- | --- | --- | --- |
-| 前 50 条 | 33.5% | 6.5% | 9.5% | 17.5% |
-| 前 100 条 | 54.3% | 12.7% | 29.1% | 38.6% |
-| 前 200 条 | 80.8% | 25.6% | 50.2% | 56.3% |
+| 前 50 条 | 32.5% | 6.4% | 9.8% | 18.2% |
+| 前 100 条 | 53.7% | 12.8% | 30.9% | 39.9% |
+| 前 200 条 | 80.5% | 25.7% | 50.9% | 57.4% |
 
-按影响排，在影响这把尺子上当然领先，这里看的是领先多少。「耽误事的程度」是假设（见 `pdq/priority.py`）：如果当作所有问题一样重，前 100 条里有 65 条不变；把每个假设随机放大或缩小最多一倍，试 200 次，一般有 84 条不变。户数只算组屋，没算私人住宅和上班的人；同一户住在几个问题附近会重复计。
+按影响排，在影响这把尺子上当然领先，这里看的是领先多少。「耽误事的程度」是假设（见 `pdq/priority.py`）：如果当作所有问题一样重，前 100 条里有 65 条不变；把每个假设随机放大或缩小最多一倍，试 200 次，一般有 83 条不变。户数只算组屋，没算私人住宅和上班的人；同一户住在几个问题附近会重复计。
 
 ## 没做到的
 
@@ -82,6 +83,7 @@
 - 官方两张公交表来自同一个部门，互相一致不算两份独立证据。
 - 「有入口但没标明是地铁出口」这一类，抽的 20 条里只有 5 条站得住，只能当线索。
 - 组屋的位置表和户数表没有共同编号，按每条街的楼号集合对上，99.98% 的户数找到了位置；对错只用 3 个有邮编可查的小贩中心核过。
+- 公交总站和口岸占一大片场地，不检查缺失、重复、位置和名字。
 - 只查了三类地点、一天的快照，没有测过真人审核要多久。
 
 ## 重算
@@ -91,7 +93,7 @@ pip install -r requirements.txt
 python run_all.py            # 约 1 到 2 分钟，重算结果、网页和说明；不联网，不需要大模型
 python run_all.py --check    # 重算后和提交的文件比
 python -m pytest -q          # 测试
-python scripts/mutation_check.py   # 故意改坏 28 处代码，抓到 28 处
+python scripts/mutation_check.py   # 故意改坏 36 处代码，抓到 36 处
 ```
 
 `scripts/download.py` 会重新下载最新数据，再用 `python -m pdq.prepare` 做成快照；数据会变，结果也会跟着变，复核结论要重做。
@@ -105,4 +107,4 @@ python scripts/mutation_check.py   # 故意改坏 28 处代码，抓到 28 处
 
 ## English summary
 
-An offline review tool that compares OpenStreetMap with Singapore government open data for bus stops, station exits and hawker centres, using real public data downloaded on 2026-12-25. It lists 809 disagreements, 27 of which look like stale official data. Fixing the top 100 by nearby public-housing homes covers 54.3% of the estimated impact, against 12.7% for a random order. Where a stop's name gives a landmark to check against, OpenStreetMap was closer in 28 cases and the official layer in 17, so official coordinates should not be copied over blindly. A small local language model was tested on ambiguous names and rejected. Reference answers and sample reviews were made by an AI assistant from documents, with no site visits.
+An offline review tool that compares OpenStreetMap with Singapore government open data for bus stops, station exits and hawker centres, using real public data downloaded on 2026-12-25. It lists 806 disagreements, 27 of which look like stale official data. Fixing the top 100 by nearby public-housing homes covers 53.7% of the estimated impact, against 12.8% for a random order. Where a stop's name gives a landmark to check against, OpenStreetMap was closer in 28 cases and the official layer in 17, so official coordinates should not be copied over blindly. A small local language model was tested on ambiguous names and rejected. Reference answers and sample reviews were made by an AI assistant from documents, with no site visits.

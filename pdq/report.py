@@ -66,6 +66,7 @@ def run():
         if g["kind"] == "exit":
             exits[g["name"]].append(g["id"])
     absent = {r["gov_id"] for r in rows if r["type"] in ("missing", "label") and r["kind"] == "exit"}
+    door = {r["gov_id"] for r in rows if r["type"] == "label"}
     empty = sorted(s for s, v in exits.items() if all(i in absent for i in v))
     codes = {g["code"] for g in gov if g["kind"] == "bus"}
     shared = len(codes & {o["code"] for o in osm if o["kind"] == "bus"})
@@ -77,7 +78,8 @@ def run():
         type_total=dict(collections.Counter(r["type"] for r in rows)),
         review=rates, review_total={k: sum(v[k] for t, v in rates.items() if t != "official") for k in ("sampled", "stands", "fails", "unsure")},
         review_not_found_any_more=gone, landmark=marks, holds_used=holds,
-        stations=dict(total=len(exits), no_exit_matched=len(empty), names=empty),
+        stations=dict(total=len(exits), no_exit_matched=len(empty),
+                      some_have_plain_door=sum(any(i in door for i in exits[s]) for s in empty), names=empty),
         priority=compared, top100_types=dict(top),
         top100_same_if_equal_harm=priority.overlap(order, flat),
         top100_same_if_harm_varies=dict(median=moved[100], low=moved[5], high=moved[194]),

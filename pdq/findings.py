@@ -68,6 +68,8 @@ def find_all(gov, osm, floors):
             renumbered |= {q["id"] for q in by_code[o["code"]] if o["code"]}
         elif not 1.2 < float(g["lat"]) < 1.46 or re.search(r"Johor|Larkin|JB ", g["name"]):
             continue    # 新山的站不在下载范围内
+        elif is_hub(g["name"]):
+            continue    # 总站在开放地图里常按场地登记，没下载那一类，不能说它缺
         else:
             add("missing", g, None, "中" if g["services"] else "低", "官方清单有这个站号，开放地图没有，附近也没有位置和名字都像的站")
     for code, g in bus.items():
@@ -96,13 +98,17 @@ def find_all(gov, osm, floors):
                 add("typo", g, o, "高", why)
             elif verdict != "same" and not hub:
                 add("name", g, o, "高" if verdict == "different" else "待定", why)
-    for code, found in by_code.items():
+    old_places = []
+    for code, found in sorted(by_code.items()):    # 数字站号在前，N 开头的旧站号在后
         if not code or code in bus:
             continue
         o = found[0]
         if code in listed:
             add("official", None, o, "高", "开放地图和官方站名表都有这个站，官方图层没有")
         elif not renumbered & {q["id"] for q in found} and re.fullmatch(r"[N\d]\d{4}", code):
+            if any(q["name"] and q["name"] == o["name"] and data.meters(q, o) <= CLOSE for q in old_places):
+                continue    # 同一个站牌写过两个旧站号，只列一条
+            old_places.append(o)
             add("closed", None, o, "中", "开放地图里的站号，官方图层和官方站名表都没有"
                 + ("；备注写明因施工停用" if "closed" in o["note"].lower() else ""))
 

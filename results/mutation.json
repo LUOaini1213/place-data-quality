@@ -1,6 +1,6 @@
 {
- "planted": 28,
- "caught": 28,
+ "planted": 36,
+ "caught": 36,
  "details": [
   {
    "file": "text.py",
@@ -115,6 +115,46 @@
   {
    "file": "findings.py",
    "what": "地标反证不降把握",
+   "caught": true
+  },
+  {
+   "file": "findings.py",
+   "what": "总站也报缺失",
+   "caught": true
+  },
+  {
+   "file": "findings.py",
+   "what": "同一个站牌的旧站号列两遍",
+   "caught": true
+  },
+  {
+   "file": "findings.py",
+   "what": "三处位置都不同也怪官方图层",
+   "caught": true
+  },
+  {
+   "file": "findings.py",
+   "what": "出口位置差得远不报",
+   "caught": true
+  },
+  {
+   "file": "findings.py",
+   "what": "出口没填编号不报",
+   "caught": true
+  },
+  {
+   "file": "findings.py",
+   "what": "和小贩中心无关的重复也报",
+   "caught": true
+  },
+  {
+   "file": "findings.py",
+   "what": "位置门槛差几米",
+   "caught": true
+  },
+  {
+   "file": "llm.py",
+   "what": "相似度线取错一头",
    "caught": true
   },
   {

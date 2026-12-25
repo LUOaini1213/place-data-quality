@@ -171,6 +171,46 @@ def test_missing_and_closed(quiet):
     assert find([g], [place("o", code="22222", name="Blk 900", north=1500)]) == {("missing", "中"), ("official", "高")}
 
 
+def test_far_edges_and_three_way_disagreement(quiet):
+    g = place("g", code="11111", name="Blk 1", **at(0))
+    assert find([g], [place("o", code="11111", name="Blk 1", north=52, updated="20250101")]) == {("position", "中")}
+    g = place("g", code="11111", name="Blk 1", **at(150))    # 三个位置各说各的，不能怪官方图层
+    assert find([g], [place("o", code="11111", name="Blk 1", north=-150)]) == {("position", "低")}
+
+
+def test_exit_far_away_or_without_letter(quiet):
+    g = place("exit:g", "exit", name="Bugis", code="A")
+    assert find([g], [place("o", "exit", name="Bugis", code="A", north=70)]) == {("position", "中")}
+    assert find([g], [place("o", "exit", name="Bugis", north=5)]) == {("code", "中")}
+
+
+def test_duplicate_food_place_must_touch_a_hawker_centre(quiet):
+    twins = [place(i, "hawker", name="Empress Market", category="marketplace", north=n) for i, n in (("o1", 0), ("o2", 30))]
+    assert find([place("hawker:g", "hawker", name="Empress Market")], twins) == {("duplicate", "高")}
+    assert find([], twins) == set()
+
+
+def test_similarity_line_takes_the_lowest_of_equal_choices(monkeypatch, tmp_path):
+    rows = [dict(code=str(i), official=a, mapped=b, group=g, answer=w) for i, (a, b, g, w) in enumerate(
+        [("Blk 1", "Blk 1", "开发", "一回事"), ("Blk 1", "Zoo", "开发", "要改"), ("Blk 1", "Blk 1", "考试", "一回事")])]
+    monkeypatch.setattr(llm.data, "read", lambda p: rows)
+    monkeypatch.setattr(llm.data, "RESULTS", tmp_path)
+    monkeypatch.setattr(llm, "saved", dict)
+    assert llm.score()["similarity_line"] == 0.5
+
+
+def test_old_number_at_same_pole_listed_once(quiet):
+    osm = [place("o1", code="67581", name="Blk 319A"), place("o2", code="N6709", name="Blk 319A", north=3),
+           place("o3", code="N6710", name="Blk 319A", north=60)]
+    rows, _ = findings.find_all([], osm, dict(exit=0.5, hawker=0.5))
+    assert [r["code"] for r in rows] == ["67581", "N6710"]
+
+
+def test_interchange_is_never_called_missing(quiet):
+    assert find([place("g", code="22009", name="Boon Lay Int")], []) == set()
+    assert find([place("g", code="22009", name="Boon Lay Pl")], []) == {("missing", "中")}
+
+
 def test_exit_with_plain_door_split_or_future_station(quiet):
     g = place("g", "exit", name="Boon Lay", code="A")
     assert find([g], []) == {("missing", "中")}
@@ -215,6 +255,7 @@ def test_rank_and_share():
     order = priority.rank(rows, dict(name=0.5))
     assert [r["type"] for r in order] == ["missing", "name", "typo"]
     assert [r["impact"] for r in order] == [300, 250, 100]
+    assert priority.compare(order * 20, (6,))["6"]["random_mean"] == 0.1
     assert priority.share(order, 1) == pytest.approx(300 / 650, abs=1e-4)
 
 

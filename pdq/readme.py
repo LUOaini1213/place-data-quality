@@ -30,7 +30,11 @@ def values():
         r = s["review"].get(t)
         rows.append([findings.TYPES[t], tt[t]] + ([r["sampled"], r["stands"], r["fails"], r["unsure"]] if r else
                                                   ["用地标核对，见上文", "", "", ""]))
+    ok = [findings.TYPES[t] for t in order if t in s["review"] and s["review"][t]["rate"] >= 0.8]
+    blind = m["exit_letter_hidden"]["exam"]
     return dict(
+        passing="只有" + "和".join(f"「{t}」" for t in ok), empty_door=s["stations"]["some_have_plain_door"],
+        blind_p=PCT(blind["precision"]), blind_r=PCT(blind["recall"]),
         date=DATE, found=s["found"], official_side=s["official_side"], to_fix=s["to_fix"],
         p100=PCT(p["100"]["by_impact"]), r100=PCT(p["100"]["random_mean"]), position=tt["position"], name=tt["name"],
         typo=tt["typo"], code=tt["code"], marks=sum(s["landmark"].values()), mark_osm=s["landmark"]["离开放地图位置更近"],

@@ -33,7 +33,10 @@ def share(order, n):
 
 
 def compare(order, sizes=(50, 100, 200)):
-    """和三种不看影响的顺序比：随机、最久没改的先修、按问题类别挨个修。"""
+    """和三种不看影响的顺序比：随机、最久没改的先修、按问题类别挨个修。
+
+    随机修平均覆盖多少就是 n / 总条数，直接算；抽 500 次只用来看上下范围。开放地图里没有的地点没有修改日期，排最前。
+    """
     rnd = random.Random(0)
     old = sorted(order, key=lambda r: (r["osm_edited"] or "0", r["id"]))
     seq = list(HARM)
@@ -41,7 +44,7 @@ def compare(order, sizes=(50, 100, 200)):
     out = {}
     for n in sizes:
         draws = sorted(share(rnd.sample(order, len(order)), n) for _ in range(500))
-        out[str(n)] = dict(by_impact=share(order, n), random_mean=round(sum(draws) / 500, 4),
+        out[str(n)] = dict(by_impact=share(order, n), random_mean=round(n / len(order), 4),
                            random_low=draws[12], random_high=draws[487],
                            oldest_first=share(old, n), type_by_type=share(kinds, n))
     return out
