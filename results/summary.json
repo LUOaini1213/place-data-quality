@@ -1,0 +1,296 @@
+{
+ "places": {
+  "bus": {
+   "official": 5205,
+   "osm": 5677
+  },
+  "exit": {
+   "official": 624,
+   "osm": 528
+  },
+  "hawker": {
+   "official": 129,
+   "osm": 1445
+  }
+ },
+ "bus_codes_shared": 5189,
+ "bus_code_share": 0.9969,
+ "found": 809,
+ "to_fix": 782,
+ "official_side": 27,
+ "by_type": {
+  "closed": {
+   "bus": 51
+  },
+  "code": {
+   "bus": 5,
+   "exit": 6
+  },
+  "duplicate": {
+   "bus": 9,
+   "hawker": 4
+  },
+  "label": {
+   "exit": 32
+  },
+  "missing": {
+   "bus": 7,
+   "exit": 101,
+   "hawker": 1
+  },
+  "name": {
+   "bus": 270
+  },
+  "official": {
+   "bus": 13,
+   "exit": 14
+  },
+  "position": {
+   "bus": 242,
+   "exit": 19
+  },
+  "postcode": {
+   "hawker": 6
+  },
+  "typo": {
+   "bus": 29
+  }
+ },
+ "type_total": {
+  "closed": 51,
+  "code": 11,
+  "duplicate": 13,
+  "label": 32,
+  "missing": 109,
+  "name": 270,
+  "official": 27,
+  "position": 261,
+  "postcode": 6,
+  "typo": 29
+ },
+ "review": {
+  "missing": {
+   "sampled": 20,
+   "stands": 11,
+   "fails": 1,
+   "unsure": 8,
+   "rate": 0.55,
+   "range": [
+    0.3421,
+    0.7418
+   ]
+  },
+  "label": {
+   "sampled": 20,
+   "stands": 5,
+   "fails": 1,
+   "unsure": 14,
+   "rate": 0.25,
+   "range": [
+    0.1119,
+    0.4687
+   ]
+  },
+  "code": {
+   "sampled": 11,
+   "stands": 7,
+   "fails": 2,
+   "unsure": 2,
+   "rate": 0.6364,
+   "range": [
+    0.3538,
+    0.8483
+   ]
+  },
+  "closed": {
+   "sampled": 20,
+   "stands": 18,
+   "fails": 0,
+   "unsure": 2,
+   "rate": 0.9,
+   "range": [
+    0.699,
+    0.9721
+   ]
+  },
+  "duplicate": {
+   "sampled": 13,
+   "stands": 7,
+   "fails": 1,
+   "unsure": 5,
+   "rate": 0.5385,
+   "range": [
+    0.2914,
+    0.7679
+   ]
+  },
+  "name": {
+   "sampled": 20,
+   "stands": 15,
+   "fails": 5,
+   "unsure": 0,
+   "rate": 0.75,
+   "range": [
+    0.5313,
+    0.8881
+   ]
+  },
+  "typo": {
+   "sampled": 20,
+   "stands": 19,
+   "fails": 1,
+   "unsure": 0,
+   "rate": 0.95,
+   "range": [
+    0.7639,
+    0.9911
+   ]
+  },
+  "postcode": {
+   "sampled": 6,
+   "stands": 4,
+   "fails": 2,
+   "unsure": 0,
+   "rate": 0.6667,
+   "range": [
+    0.3,
+    0.9032
+   ]
+  },
+  "official": {
+   "sampled": 20,
+   "stands": 20,
+   "fails": 0,
+   "unsure": 0,
+   "rate": 1.0,
+   "range": [
+    0.8389,
+    1.0
+   ]
+  }
+ },
+ "review_total": {
+  "sampled": 130,
+  "stands": 86,
+  "fails": 13,
+  "unsure": 31
+ },
+ "review_not_found_any_more": 0,
+ "landmark": {
+  "离开放地图位置更近": 28,
+  "离官方位置更近": 17,
+  "分不出": 10
+ },
+ "holds_used": {
+  "missing": 0.55,
+  "label": 0.25,
+  "code": 0.6364,
+  "closed": 0.9,
+  "duplicate": 0.5385,
+  "name": 0.75,
+  "typo": 0.95,
+  "postcode": 0.6667,
+  "official": 1.0,
+  "position": 0.3091
+ },
+ "stations": {
+  "total": 190,
+  "no_exit_matched": 51,
+  "names": [
+   "Aljunied",
+   "Bakau",
+   "Bangkit",
+   "Boon Lay",
+   "Bukit Batok",
+   "Bukit Gombak",
+   "Changi Airport",
+   "Chinese Garden",
+   "Commonwealth",
+   "Compassvale",
+   "Coral Edge",
+   "Cove",
+   "Damai",
+   "Fajar",
+   "Farmway",
+   "Jelapang",
+   "Jurong East",
+   "Kadaloor",
+   "Kallang",
+   "Kangkar",
+   "Keat Hong",
+   "Kembangan",
+   "Kupang",
+   "Layar",
+   "Meridian",
+   "Nibong",
+   "Oasis",
+   "Pending",
+   "Petir",
+   "Phoenix",
+   "Punggol Point",
+   "Queenstown",
+   "Ranggung",
+   "Renjong",
+   "Riviera",
+   "Rumbia",
+   "Sam Kee",
+   "Samudera",
+   "Segar",
+   "Senja",
+   "Soo Teck",
+   "South View",
+   "Sumang",
+   "Tanah Merah",
+   "Teck Lee",
+   "Teck Whye",
+   "Thanggam",
+   "Tongkang",
+   "Tuas Crescent",
+   "Tuas Link",
+   "Tuas West Road"
+  ]
+ },
+ "priority": {
+  "50": {
+   "by_impact": 0.3354,
+   "random_mean": 0.0645,
+   "random_low": 0.0395,
+   "random_high": 0.0905,
+   "oldest_first": 0.0952,
+   "type_by_type": 0.1747
+  },
+  "100": {
+   "by_impact": 0.5433,
+   "random_mean": 0.1269,
+   "random_low": 0.0921,
+   "random_high": 0.1654,
+   "oldest_first": 0.2907,
+   "type_by_type": 0.3861
+  },
+  "200": {
+   "by_impact": 0.8078,
+   "random_mean": 0.2558,
+   "random_low": 0.2141,
+   "random_high": 0.3047,
+   "oldest_first": 0.5023,
+   "type_by_type": 0.5633
+  }
+ },
+ "top100_types": {
+  "closed": 16,
+  "missing": 63,
+  "name": 16,
+  "code": 5
+ },
+ "top100_same_if_equal_harm": 65,
+ "top100_same_if_harm_varies": {
+  "median": 84,
+  "low": 51,
+  "high": 95
+ },
+ "homes": {
+  "homes_total": 1179156,
+  "homes_located": 1178906,
+  "located_share": 0.9998
+ }
+}

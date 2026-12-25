@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地点数据质量检查台</title>
+<style>
+:root{--ink:#1c2430;--soft:#5b6676;--line:#dce1e8;--bg:#f5f7f9;--gov:#1f5fbf;--osm:#c8500a;--ok:#17704a;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:16px 22px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+h1{font-size:21px;margin:0 0 4px}
+h2{font-size:16px;margin:0 0 8px}
+p{margin:0 0 6px}
+.soft{color:var(--soft);font-size:13px}
+.main{display:grid;grid-template-columns:370px 1fr;gap:14px;padding:14px 22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+select,input,button{font:inherit;color:inherit;padding:7px 9px;border:1px solid #b9c2ce;border-radius:6px;background:#fff;min-height:38px;width:100%}
+button{cursor:pointer}
+button:hover{background:#eef2f6}
+:focus-visible{outline:3px solid #7aa7e8;outline-offset:1px}
+#list{list-style:none;margin:0;padding:0;height:560px;overflow:auto;border-top:1px solid var(--line)}
+#list button{border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;padding:8px 6px}
+#list button[aria-current=true]{background:#e6eefa}
+#list b{font-weight:600}
+.tag{float:right;font-size:12px;color:var(--soft)}
+.done{color:var(--ok)}
+canvas{width:100%;height:340px;border:1px solid var(--line);border-radius:6px;background:#fbfcfd;display:block;touch-action:none}
+.keys{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 10px;font-size:13px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;margin:8px 0}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{font-weight:600;font-size:13px;color:var(--soft)}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 6px}
+.verdict button{font-weight:600}
+.verdict button[aria-pressed=true]{background:var(--ink);color:#fff}
+.warn{border-left:4px solid var(--osm);padding:4px 10px;background:#fdf3ec;margin:8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{width:auto}
+.mapbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.mapbar button{width:auto}
+.facts{padding:0 22px 22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+footer{padding:0 22px 26px}
+@media(max-width:860px){.key{display:none}.main,.facts{grid-template-columns:1fr;padding-left:12px;padding-right:12px}#list{height:270px}header,footer{padding-left:14px;padding-right:14px}canvas{height:270px}}
+</style>
+</head>
+<body>
+<header>
+<h1>地点数据质量检查台</h1>
+<p>把新加坡的开放地图（OpenStreetMap）和政府公开数据逐条对照，对不上的列在这里，影响户数多的排前面。</p>
+<p class="soft">数据是 __DATE__ 下载的固定快照。两边不一样不代表开放地图错，每条都要看证据再定。你的选择只存在这台设备的浏览器里，不会改动任何地图。</p>
+</header>
+<div class="main">
+<section class="card" aria-label="待审清单">
+<div class="filters">
+<label><span class="soft">问题</span><select id="type"></select></label>
+<label><span class="soft">地点</span><select id="kind"></select></label>
+<label><span class="soft">审核</span><select id="state"><option value="">全部</option><option value="todo">还没审</option><option value="yes">采纳</option><option value="no">不采纳</option><option value="unsure">拿不准</option></select></label>
+<label><span class="soft">找名字或站号</span><input id="q" type="search"></label>
+</div>
+<p class="soft" id="count" aria-live="polite"></p>
+<ul id="list"></ul>
+</section>
+<section class="card" aria-label="证据">
+<div class="mapbar"><h2 id="title"></h2><button id="wide">看全岛</button></div>
+<canvas id="map" aria-label="地图，两边标的位置"></canvas>
+<div class="keys"><span><i class="dot" style="background:var(--gov)"></i>官方位置</span><span><i class="dot" style="background:var(--osm)"></i>开放地图位置</span><span class="soft" id="scale"></span></div>
+<div id="detail"></div>
+<div class="verdict"><button data-v="yes">采纳<span class="key">（按 1）</span></button><button data-v="no">不采纳<span class="key">（按 2）</span></button><button data-v="unsure">拿不准<span class="key">（按 3）</span></button></div>
+<p class="soft">采纳的意思是：这条问题成立，值得去改。选完自动跳到下一条，再点一次同一个按钮可以取消。</p>
+<div class="row"><button id="save">导出审核结果（表格）</button><button id="clear">清空我的审核</button><span id="msg" class="soft" role="status"></span></div>
+</section>
+</div>
+<div class="facts">
+<section class="card"><h2>抽样复核：清单有多可信</h2><p class="soft">每类最多抽 20 条，由 AI 助手对照资料看，没有去现场。</p><div id="review"></div></section>
+<section class="card"><h2>先修哪些：前 100 条能覆盖多少影响</h2><div id="prio"></div></section>
+</div>
+<footer class="soft">
+<p>地图数据 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 贡献者</a>，许可 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>；本页整理出的数据沿用同一许可。</p>
+<p>含 LTA Bus Stop、LTA MRT Station Exit（陆路交通管理局）、Hawker Centres（国家环境局）、HDB Existing Building 和 HDB Property Information（建屋发展局）的信息，取自 <a href="https://data.gov.sg">data.gov.sg</a>；公交站名和线路来自陆路交通管理局，经 <a href="https://github.com/cheeaun/sgbusdata">SG Bus Data</a> 整理；下载日期 __DATE__，许可 <a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence 1.0</a>。与以上机构无关，也未经其认可。</p>
+</footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent),$=i=>document.getElementById(i),KEY="place-review-"+D.version;
+const WORD={yes:"采纳",no:"不采纳",unsure:"拿不准"},LON=Math.cos(1.35*Math.PI/180)*111320,LAT=110574;
+let marks={},shown=[],cur=null,wide=false;
+try{marks=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(marks))}catch(e){$("msg").textContent="这个浏览器不让存，关掉页面前记得导出。"}};
+const el=(t,s,c)=>{const e=document.createElement(t);if(s!==undefined)e.textContent=s;if(c)e.className=c;return e};
+function options(id,map){$(id).append(new Option("全部",""));for(const k in map)$(id).append(new Option(map[k],k))}
+options("type",D.types);options("kind",D.kinds);
+const nameOf=r=>(r.gov_name||r.osm_name||r.code||"没有名字")+(r.kind==="exit"&&r.code?" 出口 "+r.code:"");
+function filter(first){
+ const t=$("type").value,k=$("kind").value,s=$("state").value,q=$("q").value.trim().toLowerCase();
+ shown=D.rows.filter(r=>(!t||r.type===t)&&(!k||r.kind===k)&&(!s||(s==="todo"?!marks[r.id]:marks[r.id]===s))&&(!q||(r.gov_name+" "+r.osm_name+" "+r.code).toLowerCase().includes(q)));
+ if(first||!shown.includes(cur))cur=shown[0]||null;
+ draw();
+}
+function draw(){
+ const ul=$("list");ul.replaceChildren();
+ shown.slice(0,300).forEach(r=>{const li=el("li"),b=el("button");b.setAttribute("aria-current",r===cur);
+  b.append(el("span",marks[r.id]?WORD[marks[r.id]]:"",marks[r.id]?"tag done":"tag"),el("b",(r.order?r.order+". ":"")+nameOf(r)),el("br"),el("span",D.kinds[r.kind]+"，"+D.types[r.type]+(r.order?"，附近 "+r.homes.toLocaleString()+" 户":""),"soft"));
+  b.onclick=()=>{cur=r;draw()};li.append(b);ul.append(li)});
+ const n=D.rows.filter(r=>marks[r.id]).length;
+ $("count").textContent="符合条件 "+shown.length+" 条"+(shown.length>300?"，先列前 300 条":"")+"；已审 "+n+" 条，共 "+D.rows.length+" 条";
+ const on=ul.querySelector("[aria-current=true]");if(on){const y=on.offsetTop-ul.offsetTop;if(y<ul.scrollTop||y>ul.scrollTop+ul.clientHeight-60)ul.scrollTop=y-60}
+ show();
+}
+function show(){
+ const d=$("detail");d.replaceChildren();document.querySelectorAll(".verdict button").forEach(b=>{b.disabled=!cur;b.setAttribute("aria-pressed",!!cur&&marks[cur.id]===b.dataset.v)});
+ if(!cur){$("title").textContent="没有符合条件的问题";paint();return}
+ const r=cur;$("title").textContent=D.types[r.type]+"："+nameOf(r);
+ const t=el("table"),add=(a,b,c,h)=>{const tr=el("tr");[a,b,c].forEach((x,i)=>tr.append(el(h||!i?"th":"td",x)));t.append(tr)};
+ add("","官方数据","开放地图",1);
+ add("名字",r.gov_id?r.gov_name||"没有":"没有这条",r.osm_id?r.osm_name||"没填":"没有这条");
+ if(r.code)add(r.kind==="bus"?"站号":"出口号",r.gov_id?r.code:"没有",!r.osm_id?"没有":r.osm_code||"没填");
+ add("位置",r.gov_id?r.lat+", "+r.lon:"没有",r.osm_id?r.osm_lat+", "+r.osm_lon:"没有");
+ add("更新日期",r.gov_date||"没有",r.osm_edited||"没有");d.append(t);
+ d.append(el("p","为什么列出来："+r.why));
+ d.append(el("p","把握程度："+r.level+"。400 米内组屋 "+r.homes.toLocaleString()+" 户"+(r.services!==""?"，停靠 "+r.services+" 条公交线":"")+"。"));
+ if(r.type==="position")d.append(el("p","不要直接拿官方位置覆盖。能用站名里的地标核对的 "+D.marks.total+" 条里，"+D.marks.osm+" 条是开放地图离地标更近，"+D.marks.gov+" 条是官方更近。","warn"));
+ if(r.type==="official")d.append(el("p","这类更像官方图层没更新，不用改开放地图。","warn"));
+ if(r.osm_id){const p=el("p"),a=el("a","在 OpenStreetMap 网站上看这一条（要联网）");a.href="https://www.openstreetmap.org/"+r.osm_id;a.target="_blank";a.rel="noopener";p.append(a);d.append(p)}
+ paint();
+}
+function paint(){
+ const c=$("map"),w=c.clientWidth,h=c.clientHeight,z=devicePixelRatio||1;c.width=w*z;c.height=h*z;const g=c.getContext("2d");g.scale(z,z);
+ const gov=cur&&cur.gov_id?[+cur.lon,+cur.lat]:null,osm=cur&&cur.osm_id?[+cur.osm_lon,+cur.osm_lat]:null,pts=[gov,osm].filter(Boolean);
+ let cx=103.82,cy=1.352,m=w/50500;
+ m=Math.min(m,h/30500);
+ if(!wide&&pts.length){cx=pts.reduce((s,p)=>s+p[0],0)/pts.length;cy=pts.reduce((s,p)=>s+p[1],0)/pts.length;
+  const span=pts.length>1?Math.hypot((gov[0]-osm[0])*LON,(gov[1]-osm[1])*LAT):0;m=Math.min(w,h)/Math.max(500,span*2.6)}
+ const X=p=>w/2+(p[0]-cx)*LON*m,Y=p=>h/2-(p[1]-cy)*LAT*m;
+ const lines=(k,col,wd)=>{g.strokeStyle=col;g.lineWidth=wd;g.beginPath();D.base[k].forEach(l=>l.forEach((p,i)=>i?g.lineTo(X(p),Y(p)):g.moveTo(X(p),Y(p))));g.stroke()};
+ lines("road","#d9c9a8",wide?1:3);lines("rail","#9aa7b8",wide?1:2);lines("coast","#5f8fb0",1.4);
+ const dot=(p,col,r)=>{g.beginPath();g.arc(X(p),Y(p),r,0,7);g.fillStyle=col;g.fill()};
+ const seen=(p)=>X(p)>-20&&X(p)<w+20&&Y(p)>-20&&Y(p)<h+20;
+ if(wide){shown.forEach(r=>dot([r.lon,r.lat],"rgba(28,36,48,.35)",2));}
+ else{g.font="12px system-ui,'Microsoft YaHei',sans-serif";D.near.forEach(n=>{if(seen(n)){dot(n,"#b3bcc8",4);g.fillStyle="#5b6676";g.fillText(n[2],X(n)+7,Y(n)+4)}})}
+ if(gov&&osm){g.strokeStyle="#1c2430";g.setLineDash([4,3]);g.lineWidth=1.2;g.beginPath();g.moveTo(X(gov),Y(gov));g.lineTo(X(osm),Y(osm));g.stroke();g.setLineDash([])}
+ if(osm)dot(osm,"#c8500a",wide?6:9);if(gov)dot(gov,"#1f5fbf",wide?6:osm&&!wide?6:9);
+ const nice=[50,100,200,500,1000,5000,10000].find(v=>v*m>60)||10000;g.strokeStyle="#1c2430";g.lineWidth=2;g.beginPath();g.moveTo(12,h-12);g.lineTo(12+nice*m,h-12);g.stroke();g.fillStyle="#1c2430";g.font="12px system-ui,sans-serif";g.fillText(nice>=1000?nice/1000+" 公里":nice+" 米",14,h-18);
+ $("scale").textContent=(gov&&osm?"两边相距 "+cur.meters+" 米。":"")+(wide?"灰点是清单里的其他问题。":"灰点是附近其他登记过的地点；蓝线是海岸，灰线是轨道，黄线是快速路。");
+}
+function mark(v){if(!cur)return;const i=shown.indexOf(cur);if(marks[cur.id]===v)delete marks[cur.id];else{marks[cur.id]=v;cur=shown[i+1]||shown[i]}keep();$("msg").textContent="";const st=$("state").value;st?filter():draw()}
+document.querySelectorAll(".verdict button").forEach(b=>b.onclick=()=>mark(b.dataset.v));
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;const v={1:"yes",2:"no",3:"unsure"}[e.key];if(v)mark(v)});
+["type","kind","state"].forEach(i=>$(i).onchange=()=>filter(true));$("q").oninput=()=>filter(true);
+$("wide").onclick=()=>{wide=!wide;$("wide").textContent=wide?"看这一条":"看全岛";paint()};
+$("save").onclick=()=>{const rows=D.rows.filter(r=>marks[r.id]);if(!rows.length){$("msg").textContent="还没有审过的条目。";return}
+ const q=v=>{let s=String(v);if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+ const txt="\ufeff"+[["编号","问题","地点","官方名字","开放地图名字","站号或出口号","你的结论"].map(q).join(",")].concat(rows.map(r=>[r.id,D.types[r.type],D.kinds[r.kind],r.gov_name,r.osm_name,r.code,WORD[marks[r.id]]].map(q).join(","))).join("\r\n");
+ const a=el("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/csv"}));a.download="审核结果.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$("msg").textContent="已导出 "+rows.length+" 条。"};
+$("clear").onclick=()=>{if(confirm("清空这台设备上的全部审核选择？")){marks={};keep();filter(true)}};
+function table(id,head,rows){const t=el("table");[head,...rows].forEach((r,i)=>{const tr=el("tr");r.forEach(x=>tr.append(el(i?"td":"th",x)));t.append(tr)});$(id).append(t)}
+table("review",["问题","清单里","抽了","站得住","站不住","判不了"],D.review);
+$("prio").append(el("p",D.prio));table("prio",["怎么排","前 100 条覆盖"],D.prioRows);$("prio").append(el("p",D.prioNote,"soft"));
+addEventListener("resize",paint);filter(true);
+</script>
+</body>
+</html>

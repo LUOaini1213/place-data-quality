@@ -1,0 +1,151 @@
+finding_id,verdict,why,reviewed_by
+missing|bus:67401,no,4 米外就有这个站，只是站号误填成对面站的 67409；该归到站号错,AI 助手
+missing|bus:67708,unsure,只有官方图层有这个站号，站名表里没有,AI 助手
+missing|exit:Aljunied-A,yes,,AI 助手
+missing|exit:Aljunied-B,yes,,AI 助手
+missing|exit:Ang_Mo_Kio-D,yes,,AI 助手
+missing|exit:Bakau-B,yes,,AI 助手
+missing|exit:Bangkit-A,yes,,AI 助手
+missing|exit:Bukit_Batok-B,unsure,38 米外有普通入口点,AI 助手
+missing|exit:Canberra-B,unsure,55 米外有没写编号的出口,AI 助手
+missing|exit:Changi_Airport-B,yes,,AI 助手
+missing|exit:Compassvale-B,yes,,AI 助手
+missing|exit:Expo-A#2,unsure,官方把 A 出口登记了两次，开放地图有一个 A,AI 助手
+missing|exit:Jurong_East-A,yes,,AI 助手
+missing|exit:Keat_Hong-A,yes,,AI 助手
+missing|exit:Khatib-C,unsure,43 米外有普通入口点,AI 助手
+missing|exit:Nibong-A,unsure,41 米外有普通入口点,AI 助手
+missing|exit:Pending-A,yes,,AI 助手
+missing|exit:Queenstown-B,unsure,30 米外有普通入口点,AI 助手
+missing|exit:Samudera-B,unsure,51 米外有普通入口点,AI 助手
+missing|exit:Tuas_West_Road-A,yes,,AI 助手
+label|exit:Boon_Lay-C,unsure,附近的入口点超过 16 米或属于商场，光凭位置认不出是不是这个出口,AI 助手
+label|exit:Boon_Lay-D,yes,,AI 助手
+label|exit:Boon_Lay-E,unsure,附近的入口点超过 16 米或属于商场，光凭位置认不出是不是这个出口,AI 助手
+label|exit:Bukit_Batok-A,unsure,附近的入口点超过 16 米或属于商场，光凭位置认不出是不是这个出口,AI 助手
+label|exit:Bukit_Gombak-B,yes,,AI 助手
+label|exit:Bukit_Panjang-A#3,unsure,附近的入口点超过 16 米或属于商场，光凭位置认不出是不是这个出口,AI 助手
+label|exit:Choa_Chu_Kang-A,no,4 米外已有登记好的 A 出口,AI 助手
+label|exit:Coral_Edge-B,unsure,附近的入口点超过 16 米或属于商场，光凭位置认不出是不是这个出口,AI 助手
+label|exit:Damai-B,unsure,附近的入口点超过 16 米或属于商场，光凭位置认不出是不是这个出口,AI 助手
+label|exit:Jurong_East-C,unsure,附近的入口点超过 16 米或属于商场，光凭位置认不出是不是这个出口,AI 助手
+label|exit:Jurong_East-D,unsure,附近的入口点超过 16 米或属于商场，光凭位置认不出是不是这个出口,AI 助手
+label|exit:Kadaloor-A,unsure,附近的入口点超过 16 米或属于商场，光凭位置认不出是不是这个出口,AI 助手
+label|exit:Kadaloor-B,unsure,附近的入口点超过 16 米或属于商场，光凭位置认不出是不是这个出口,AI 助手
+label|exit:Kallang-A,yes,,AI 助手
+label|exit:Kallang-B,yes,,AI 助手
+label|exit:Kembangan-B,yes,,AI 助手
+label|exit:Ranggung-A,unsure,附近的入口点超过 16 米或属于商场，光凭位置认不出是不是这个出口,AI 助手
+label|exit:Sam_Kee-A,unsure,附近的入口点超过 16 米或属于商场，光凭位置认不出是不是这个出口,AI 助手
+label|exit:Sam_Kee-B,unsure,附近的入口点超过 16 米或属于商场，光凭位置认不出是不是这个出口,AI 助手
+label|exit:Samudera-A,unsure,附近的入口点超过 16 米或属于商场，光凭位置认不出是不是这个出口,AI 助手
+code|bus:47009|node/8926967780,unsure,47008 可能是下客区的编号,AI 助手
+code|bus:65101|node/410472422,yes,,AI 助手
+code|bus:65109|node/410472511,yes,,AI 助手
+code|bus:74951|node/8208602453,yes,,AI 助手
+code|bus:74959|node/8208602452,yes,,AI 助手
+code|exit:Bendemeer-B|node/4601425612,yes,,AI 助手
+code|exit:Canberra-E|node/7761687478,unsure,15 米外的出口没名字没编号，只有位置一项证据,AI 助手
+code|exit:Clarke_Quay-E|node/1839614169,no,34 米外另有登记好的 E 出口，规则配错了,AI 助手
+code|exit:Dt4-1|node/12597546307,yes,,AI 助手
+code|exit:Serangoon-G|node/2402427016,no,备注问的是 B 出口，不是 G，而且差 53 米,AI 助手
+code|exit:Serangoon-H|node/2402427019,yes,,AI 助手
+closed|node/12959430558,yes,,AI 助手
+closed|node/12959430583,yes,,AI 助手
+closed|node/12959430622,yes,,AI 助手
+closed|node/12959430746,yes,,AI 助手
+closed|node/12959430806,yes,,AI 助手
+closed|node/14453252563,unsure,开放地图这条比官方图层新，可能是新站,AI 助手
+closed|node/1867526386,yes,,AI 助手
+closed|node/1867526411,yes,,AI 助手
+closed|node/1907922885,yes,,AI 助手
+closed|node/410464314,yes,,AI 助手
+closed|node/410466908,yes,,AI 助手
+closed|node/410467190,yes,,AI 助手
+closed|node/410467215,yes,,AI 助手
+closed|node/410467220,yes,,AI 助手
+closed|node/410467382,yes,,AI 助手
+closed|node/410467678,yes,,AI 助手
+closed|node/410468169,yes,,AI 助手
+closed|node/410468186,yes,,AI 助手
+closed|node/410468204,yes,,AI 助手
+closed|node/4426007140,unsure,开放地图这条比官方图层新，可能是新站,AI 助手
+duplicate|bus:07539|node/12973563421,yes,,AI 助手
+duplicate|bus:10017|node/410464129,unsure,两条同一天编辑，可能是两个停靠点,AI 助手
+duplicate|bus:32071|node/410467064,yes,,AI 助手
+duplicate|bus:51071|node/12014567267,unsure,两条同一天编辑，可能是两个停靠点,AI 助手
+duplicate|bus:65191|node/13310524151,unsure,可能是临时站和原站,AI 助手
+duplicate|bus:65199|node/13310481496,unsure,两条同一天编辑，可能是两个停靠点,AI 助手
+duplicate|bus:67409|node/410474853,yes,,AI 助手
+duplicate|bus:84061|node/410467869,unsure,两条同一天编辑，可能是两个停靠点,AI 助手
+duplicate|bus:92041|node/4623289717,no,备注写明这里确实有两个同名同号的站,AI 助手
+duplicate|hawker:119400|node/1699416855,yes,,AI 助手
+duplicate|hawker:119401|node/6138741605,yes,,AI 助手
+duplicate|hawker:119455|node/14344148898,yes,,AI 助手
+duplicate|hawker:119479|node/10125987812,yes,,AI 助手
+name|bus:10219|node/410466961,yes,,AI 助手
+name|bus:12099|node/5406526738,yes,,AI 助手
+name|bus:12209|node/410463660,yes,,AI 助手
+name|bus:13063|node/410473420,no,只是缩写,AI 助手
+name|bus:14109|node/410466869,no,只是缩写,AI 助手
+name|bus:17139|node/410460049,yes,,AI 助手
+name|bus:24411|node/410472332,yes,,AI 助手
+name|bus:47189|node/410475087,yes,,AI 助手
+name|bus:48091|node/410467303,yes,,AI 助手
+name|bus:52501|node/410479732,yes,,AI 助手
+name|bus:53059|node/410483624,yes,,AI 助手
+name|bus:58061|node/617988793,yes,,AI 助手
+name|bus:58069|node/617988784,yes,,AI 助手
+name|bus:58579|node/8265659274,yes,,AI 助手
+name|bus:70081|node/1907922937,yes,,AI 助手
+name|bus:75419|node/6694728026,yes,,AI 助手
+name|bus:78119|node/410469508,yes,,AI 助手
+name|bus:84079|node/410461672,no,开放地图多写了一个地标，不算错,AI 助手
+name|bus:84701|node/410466802,no,少写了一个楼号，意思没变,AI 助手
+name|bus:92081|node/1268343846,no,只是少写了 Secondary,AI 助手
+typo|bus:18099|node/410460335,yes,,AI 助手
+typo|bus:20131|node/410484433,no,Ind 就是 Industries 的缩写，不是拼写错,AI 助手
+typo|bus:23419|node/410475288,yes,,AI 助手
+typo|bus:26131|node/410480397,yes,,AI 助手
+typo|bus:29159|node/3316956178,yes,,AI 助手
+typo|bus:40249|node/1907922956,yes,,AI 助手
+typo|bus:42119|node/410481672,yes,,AI 助手
+typo|bus:42299|node/410480199,yes,,AI 助手
+typo|bus:43899|node/4682231285,yes,,AI 助手
+typo|bus:47029|node/410459004,yes,,AI 助手
+typo|bus:47081|node/410475091,yes,,AI 助手
+typo|bus:47091|node/410475083,yes,,AI 助手
+typo|bus:49081|node/410476537,yes,,AI 助手
+typo|bus:49089|node/410476530,yes,,AI 助手
+typo|bus:53211|node/410461776,yes,,AI 助手
+typo|bus:53219|node/410461778,yes,,AI 助手
+typo|bus:53301|node/410461840,yes,,AI 助手
+typo|bus:53309|node/410461839,yes,,AI 助手
+typo|bus:65681|node/7270951323,yes,,AI 助手
+typo|bus:96391|node/9721942011,yes,,AI 助手
+postcode|hawker:119397|way/103409955,no,这个小贩中心占 160、162 两栋，两个邮编都对,AI 助手
+postcode|hawker:119416|relation/17292513,no,占 2、3 两栋，开放地图把两个邮编都写了,AI 助手
+postcode|hawker:119418|way/124776674,yes,,AI 助手
+postcode|hawker:119424|way/152302087,yes,,AI 助手
+postcode|hawker:119425|way/914664480,yes,,AI 助手
+postcode|hawker:119458|way/1555150982,yes,,AI 助手
+official|bus:13019|node/1729287184,yes,,AI 助手
+official|bus:46509|node/1849689358,yes,,AI 助手
+official|bus:67609|node/1848076678,yes,,AI 助手
+official|bus:71179|node/410459355,yes,,AI 助手
+official|bus:82051|node/2429952153,yes,,AI 助手
+official|exit:Cc9-F,yes,,AI 助手
+official|exit:Dt36-1,yes,,AI 助手
+official|exit:Dt36-3,yes,,AI 助手
+official|exit:Dt37_/_Te31-1,yes,,AI 助手
+official|exit:Dt37_/_Te31-2,yes,,AI 助手
+official|exit:Dt37_/_Te31-3,yes,,AI 助手
+official|exit:Dt4-2,yes,,AI 助手
+official|exit:Te30-2,yes,,AI 助手
+official|exit:Te30-3,yes,,AI 助手
+official|exit:Te30-4,yes,,AI 助手
+official|node/14178974220,yes,,AI 助手
+official|node/14201356772,yes,,AI 助手
+official|node/14325539928,yes,,AI 助手
+official|node/3535903648,yes,,AI 助手
+official|node/410466786,yes,,AI 助手

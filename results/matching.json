@@ -1,0 +1,299 @@
+{
+ "split": {
+  "dev": 2865,
+  "exam": 3093
+ },
+ "model_choice": {
+  "逻辑回归": 0.9855,
+  "小型决策树组": 0.9749
+ },
+ "model_used": "逻辑回归",
+ "train_pairs": 25442,
+ "train_positive": 2844,
+ "floors": {
+  "只看距离": {
+   "bus": -160.0,
+   "exit": -60.0,
+   "hawker": -55.0
+  },
+  "只看名字": {
+   "bus": 0.45,
+   "exit": 0.7,
+   "hawker": 0.2
+  },
+  "规则打分": {
+   "bus": 0.0,
+   "exit": 0.5,
+   "hawker": 0.55
+  },
+  "训练的小模型": {
+   "bus": 0.025,
+   "exit": 0.05,
+   "hawker": 0.25
+  }
+ },
+ "dev": {
+  "只看距离": {
+   "bus": {
+    "precision": 0.9784,
+    "recall": 0.9717,
+    "f1": 0.9751,
+    "right": 2405,
+    "wrong": 53,
+    "should_match": 2475,
+    "cannot_judge": 9,
+    "places": 2482
+   },
+   "exit": {
+    "precision": 0.9653,
+    "recall": 0.942,
+    "f1": 0.9535,
+    "right": 195,
+    "wrong": 7,
+    "should_match": 207,
+    "cannot_judge": 48,
+    "places": 327
+   },
+   "hawker": {
+    "precision": 0.9091,
+    "recall": 0.9259,
+    "f1": 0.9174,
+    "right": 50,
+    "wrong": 5,
+    "should_match": 54,
+    "cannot_judge": 0,
+    "places": 56
+   }
+  },
+  "只看名字": {
+   "bus": {
+    "precision": 0.8608,
+    "recall": 0.8319,
+    "f1": 0.8461,
+    "right": 2059,
+    "wrong": 333,
+    "should_match": 2475,
+    "cannot_judge": 10,
+    "places": 2482
+   },
+   "exit": {
+    "precision": 1.0,
+    "recall": 0.6522,
+    "f1": 0.7895,
+    "right": 135,
+    "wrong": 0,
+    "should_match": 207,
+    "cannot_judge": 20,
+    "places": 327
+   },
+   "hawker": {
+    "precision": 0.7143,
+    "recall": 0.7407,
+    "f1": 0.7273,
+    "right": 40,
+    "wrong": 16,
+    "should_match": 54,
+    "cannot_judge": 0,
+    "places": 56
+   }
+  },
+  "规则打分": {
+   "bus": {
+    "precision": 0.9939,
+    "recall": 0.9923,
+    "f1": 0.9931,
+    "right": 2456,
+    "wrong": 15,
+    "should_match": 2475,
+    "cannot_judge": 7,
+    "places": 2482
+   },
+   "exit": {
+    "precision": 0.9951,
+    "recall": 0.9855,
+    "f1": 0.9903,
+    "right": 204,
+    "wrong": 1,
+    "should_match": 207,
+    "cannot_judge": 47,
+    "places": 327
+   },
+   "hawker": {
+    "precision": 0.9636,
+    "recall": 0.9815,
+    "f1": 0.9725,
+    "right": 53,
+    "wrong": 2,
+    "should_match": 54,
+    "cannot_judge": 0,
+    "places": 56
+   }
+  },
+  "训练的小模型": {
+   "bus": {
+    "precision": 0.9927,
+    "recall": 0.9899,
+    "f1": 0.9913,
+    "right": 2450,
+    "wrong": 18,
+    "should_match": 2475,
+    "cannot_judge": 7,
+    "places": 2482
+   },
+   "exit": {
+    "precision": 0.9951,
+    "recall": 0.9903,
+    "f1": 0.9927,
+    "right": 205,
+    "wrong": 1,
+    "should_match": 207,
+    "cannot_judge": 46,
+    "places": 327
+   },
+   "hawker": {
+    "precision": 0.9636,
+    "recall": 0.9815,
+    "f1": 0.9725,
+    "right": 53,
+    "wrong": 2,
+    "should_match": 54,
+    "cannot_judge": 0,
+    "places": 56
+   }
+  }
+ },
+ "exam": {
+  "只看距离": {
+   "bus": {
+    "precision": 0.9844,
+    "recall": 0.9794,
+    "f1": 0.9819,
+    "right": 2658,
+    "wrong": 42,
+    "should_match": 2714,
+    "cannot_judge": 6,
+    "places": 2723
+   },
+   "exit": {
+    "precision": 0.9494,
+    "recall": 0.9091,
+    "f1": 0.9288,
+    "right": 150,
+    "wrong": 8,
+    "should_match": 165,
+    "cannot_judge": 62,
+    "places": 297
+   },
+   "hawker": {
+    "precision": 0.9077,
+    "recall": 0.8806,
+    "f1": 0.8939,
+    "right": 59,
+    "wrong": 6,
+    "should_match": 67,
+    "cannot_judge": 0,
+    "places": 73
+   }
+  },
+  "只看名字": {
+   "bus": {
+    "precision": 0.8696,
+    "recall": 0.8401,
+    "f1": 0.8546,
+    "right": 2280,
+    "wrong": 342,
+    "should_match": 2714,
+    "cannot_judge": 13,
+    "places": 2723
+   },
+   "exit": {
+    "precision": 1.0,
+    "recall": 0.5394,
+    "f1": 0.7008,
+    "right": 89,
+    "wrong": 0,
+    "should_match": 165,
+    "cannot_judge": 34,
+    "places": 297
+   },
+   "hawker": {
+    "precision": 0.7465,
+    "recall": 0.791,
+    "f1": 0.7681,
+    "right": 53,
+    "wrong": 18,
+    "should_match": 67,
+    "cannot_judge": 0,
+    "places": 73
+   }
+  },
+  "规则打分": {
+   "bus": {
+    "precision": 0.993,
+    "recall": 0.9923,
+    "f1": 0.9926,
+    "right": 2693,
+    "wrong": 19,
+    "should_match": 2714,
+    "cannot_judge": 4,
+    "places": 2723
+   },
+   "exit": {
+    "precision": 0.9938,
+    "recall": 0.9697,
+    "f1": 0.9816,
+    "right": 160,
+    "wrong": 1,
+    "should_match": 165,
+    "cannot_judge": 62,
+    "places": 297
+   },
+   "hawker": {
+    "precision": 0.9571,
+    "recall": 1.0,
+    "f1": 0.9781,
+    "right": 67,
+    "wrong": 3,
+    "should_match": 67,
+    "cannot_judge": 0,
+    "places": 73
+   }
+  },
+  "训练的小模型": {
+   "bus": {
+    "precision": 0.9956,
+    "recall": 0.9912,
+    "f1": 0.9934,
+    "right": 2690,
+    "wrong": 12,
+    "should_match": 2714,
+    "cannot_judge": 6,
+    "places": 2723
+   },
+   "exit": {
+    "precision": 0.9877,
+    "recall": 0.9697,
+    "f1": 0.9786,
+    "right": 160,
+    "wrong": 2,
+    "should_match": 165,
+    "cannot_judge": 62,
+    "places": 297
+   },
+   "hawker": {
+    "precision": 0.9429,
+    "recall": 0.9851,
+    "f1": 0.9635,
+    "right": 66,
+    "wrong": 4,
+    "should_match": 67,
+    "cannot_judge": 0,
+    "places": 73
+   }
+  }
+ },
+ "answer_quality": {
+  "osm_exits": 528,
+  "osm_exits_judgeable": 384
+ }
+}

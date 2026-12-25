@@ -1,0 +1,90 @@
+{
+ "model": "qwen3.5:4b",
+ "answered": 92,
+ "similarity_line": 0.81,
+ "median_seconds": 9.6,
+ "dev": {
+  "全部交给人看": {
+   "names": 52,
+   "right": 26,
+   "missed": 0,
+   "false_alarm": 26,
+   "still_to_review": 52
+  },
+  "相似度过线就算一回事": {
+   "names": 52,
+   "right": 42,
+   "missed": 4,
+   "false_alarm": 6,
+   "still_to_review": 28
+  },
+  "本机大模型": {
+   "names": 52,
+   "right": 37,
+   "missed": 10,
+   "false_alarm": 5,
+   "still_to_review": 21
+  }
+ },
+ "exam": {
+  "全部交给人看": {
+   "names": 40,
+   "right": 17,
+   "missed": 0,
+   "false_alarm": 23,
+   "still_to_review": 40
+  },
+  "相似度过线就算一回事": {
+   "names": 40,
+   "right": 28,
+   "missed": 3,
+   "false_alarm": 9,
+   "still_to_review": 23
+  },
+  "本机大模型": {
+   "names": 40,
+   "right": 31,
+   "missed": 6,
+   "false_alarm": 3,
+   "still_to_review": 14
+  }
+ },
+ "exam_missed": [
+  {
+   "code": "11101",
+   "official": "Empress Rd Mkt/FC",
+   "mapped": "Farrer Road Market",
+   "reason": "The official name 'Empress Rd Mkt/FC' refers to the Empress Road Market (often associated with Farrer Road in Singapore). The map name 'Farrer Road Market' is a"
+  },
+  {
+   "code": "12099",
+   "official": "Opp SIM Campus",
+   "mapped": "Opposite SIM Headquarters",
+   "reason": "The official name 'Opp SIM Campus' uses the abbreviation 'Opp' for 'Opposite'. The map name expands this to 'Opposite', which is a valid spelling variation. The"
+  },
+  {
+   "code": "25531",
+   "official": "ST Kinetics",
+   "mapped": "Street Kinetics",
+   "reason": "The official name 'ST Kinetics' uses the abbreviation 'ST' for 'Street'. The map name expands this to 'Street'. This is a case of abbreviation vs. full spelling"
+  },
+  {
+   "code": "70021",
+   "official": "Opp Canossa Catholic Pr",
+   "mapped": "Opposite Canossa Convent Primary",
+   "reason": "The official name 'Opp Canossa Catholic Pr' uses abbreviations for 'Opposite', 'Canossa', 'Catholic', and 'Primary'. The map name 'Opposite Canossa Convent' is:"
+  },
+  {
+   "code": "99011",
+   "official": "Bef Hendon Camp",
+   "mapped": "Before School Of Commando",
+   "reason": "The official name 'Bef Hendon Camp' uses the abbreviation 'Bef' (Before), while the map name spells it out as 'Before'. The location names 'Hendon Camp' and 'H."
+  },
+  {
+   "code": "99019",
+   "official": "Aft Hendon Camp",
+   "mapped": "After School Of Commando",
+   "reason": "The official name 'Aft Hendon Camp' uses the abbreviation 'Aft' (After), while the map name uses the full word 'After'. The core meaning is identical, and the '"
+  }
+ ]
+}

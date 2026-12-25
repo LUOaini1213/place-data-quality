@@ -1,0 +1,37 @@
+// 在真浏览器里点一遍网页。用法：node scripts/check_page.cjs [截图目录]
+const path = require('path'), { pathToFileURL } = require('url'), fs = require('fs'), assert = require('assert');
+const { chromium } = require(process.env.PLAYWRIGHT_DIR || 'playwright');
+(async () => {
+  const shots = process.argv[2], url = pathToFileURL(path.resolve(__dirname, '../docs/index.html')).href;
+  const browser = await chromium.launch(), ctx = await browser.newContext({ viewport: { width: 1360, height: 980 }, offline: true });
+  const page = await ctx.newPage(), errors = [], asked = [];
+  page.on('pageerror', e => errors.push(String(e))); page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+  page.on('request', r => r.url().startsWith('http') && asked.push(r.url()));
+  await page.goto(url);
+  const shot = async n => { if (shots) await page.screenshot({ path: path.join(shots, n) }); };
+  const total = await page.evaluate(() => D.rows.length);
+  assert((await page.textContent('#count')).includes(`共 ${total} 条`));
+  await shot('desk.png');
+  await page.selectOption('#type', 'position');
+  assert((await page.textContent('#detail')).includes('不要直接拿官方位置覆盖'));
+  await shot('position.png');
+  await page.selectOption('#type', 'code'); await page.selectOption('#kind', 'bus');
+  const first = await page.textContent('#title');
+  await page.click('[data-v=yes]');
+  assert.notStrictEqual(await page.textContent('#title'), first, '采纳后应跳到下一条');
+  await page.keyboard.press('3');
+  assert((await page.textContent('#count')).includes('已审 2 条'));
+  const [file] = await Promise.all([page.waitForEvent('download'), page.click('#save')]);
+  const lines = fs.readFileSync(await file.path(), 'utf8').split('\r\n');
+  assert.strictEqual(lines.length, 3); assert(lines[1].endsWith('"采纳"')); assert(lines[2].endsWith('"拿不准"'));
+  await page.reload();
+  assert((await page.textContent('#count')).includes('已审 2 条'), '刷新后审核结果还在');
+  await page.selectOption('#state', 'yes');
+  assert((await page.textContent('#count')).includes('符合条件 1 条'));
+  await page.selectOption('#state', ''); await page.click('#wide'); await shot('island.png');
+  await page.setViewportSize({ width: 390, height: 844 }); await page.click('#wide');
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '手机上不能横向滚动');
+  if (shots) await page.screenshot({ path: path.join(shots, 'phone.png'), fullPage: true });
+  assert.deepStrictEqual(errors, []); assert.deepStrictEqual(asked, []);
+  console.log('page ok', total); await browser.close();
+})().catch(e => { console.error(e); process.exit(1); });

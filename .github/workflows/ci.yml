@@ -1,0 +1,32 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: recompute everything and compare with the committed files
+        run: python run_all.py --check
+      - name: planted faults must all be caught
+        run: python scripts/mutation_check.py --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: click through the page in a real browser
+        run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+          node scripts/check_page.cjs

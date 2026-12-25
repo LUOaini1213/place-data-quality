@@ -1,0 +1,146 @@
+{
+ "planted": 28,
+ "caught": 28,
+ "details": [
+  {
+   "file": "text.py",
+   "what": "有一个词相同就当同名",
+   "caught": true
+  },
+  {
+   "file": "text.py",
+   "what": "不看楼号不同",
+   "caught": true
+  },
+  {
+   "file": "text.py",
+   "what": "不看对面、前、后",
+   "caught": true
+  },
+  {
+   "file": "text.py",
+   "what": "数字差一位也当拼写错",
+   "caught": true
+  },
+  {
+   "file": "text.py",
+   "what": "缩写表少一项",
+   "caught": true
+  },
+  {
+   "file": "data.py",
+   "what": "算距离漏了南北方向",
+   "caught": true
+  },
+  {
+   "file": "data.py",
+   "what": "只找自己那一格",
+   "caught": true
+  },
+  {
+   "file": "data.py",
+   "what": "分组方格太小，邻居被拆开",
+   "caught": true
+  },
+  {
+   "file": "match.py",
+   "what": "出口号不同不扣分",
+   "caught": true
+  },
+  {
+   "file": "match.py",
+   "what": "站在对面不扣分",
+   "caught": true
+  },
+  {
+   "file": "match.py",
+   "what": "不看邮编",
+   "caught": true
+  },
+  {
+   "file": "match.py",
+   "what": "一条 OSM 重复用",
+   "caught": true
+  },
+  {
+   "file": "match.py",
+   "what": "召回率分母算错",
+   "caught": true
+  },
+  {
+   "file": "match.py",
+   "what": "没法判的也算错",
+   "caught": true
+  },
+  {
+   "file": "match.py",
+   "what": "同名出口不限距离",
+   "caught": true
+  },
+  {
+   "file": "findings.py",
+   "what": "位置门槛改大",
+   "caught": true
+  },
+  {
+   "file": "findings.py",
+   "what": "总站也按一个点比",
+   "caught": true
+  },
+  {
+   "file": "findings.py",
+   "what": "两条重复不报",
+   "caught": true
+  },
+  {
+   "file": "findings.py",
+   "what": "换号的站又报成停用",
+   "caught": true
+  },
+  {
+   "file": "findings.py",
+   "what": "不看谁更新得晚",
+   "caught": true
+  },
+  {
+   "file": "findings.py",
+   "what": "没建好的也报缺失",
+   "caught": true
+  },
+  {
+   "file": "findings.py",
+   "what": "有入口点也报缺失",
+   "caught": true
+  },
+  {
+   "file": "findings.py",
+   "what": "地标反证不降把握",
+   "caught": true
+  },
+  {
+   "file": "priority.py",
+   "what": "影响范围改大",
+   "caught": true
+  },
+  {
+   "file": "priority.py",
+   "what": "官方的问题排进修改清单",
+   "caught": true
+  },
+  {
+   "file": "priority.py",
+   "what": "不看复核结果",
+   "caught": true
+  },
+  {
+   "file": "llm.py",
+   "what": "放过的错数反了",
+   "caught": true
+  },
+  {
+   "file": "report.py",
+   "what": "区间公式少一项",
+   "caught": true
+  }
+ ]
+}
